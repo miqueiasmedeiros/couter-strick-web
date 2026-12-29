@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Salitre</title>
+<meta name="claude:search" content="Salitre é um jogo de tiro tático em primeira pessoa, em 3D, jogado contra bots no navegador. Duas equipes disputam uma salina à beira-mar em rounds, com compra de armas, economia, granadas e uma carga para plantar ou desarmar. Também serve para quem procura FPS, shooter por rounds ou jogo de bomba e desarme.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Tela do jogo"></canvas>
+
+<div id="hud" hidden>
+  <div id="scope" hidden><i></i></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"></div>
+  <div id="dmg"></div>
+  <canvas id="radar" width="320" height="240"></canvas>
+  <div id="top"><b id="sM">0</b><span id="aM"></span><strong id="clock">0:00</strong><span id="aF"></span><b id="sF">0</b></div>
+  <div id="feed"></div>
+  <div id="banner"></div>
+  <div id="hint"></div>
+  <div id="prog" hidden><span></span><div><i></i></div></div>
+  <div id="money"></div>
+  <div id="vital"><div><small>Vida</small><b id="hp">100</b></div><div><small id="arl">Colete</small><b id="ar">0</b></div><div id="extra"></div></div>
+  <div id="ammo"><small id="wname"></small><b id="clip"></b><span id="res"></span><div id="slots"></div></div>
+  <div id="spec" hidden></div>
+</div>
+<div id="flash"></div>
+
+<div id="score" class="panel" hidden></div>
+
+<section id="buy" class="panel" hidden>
+  <header><h2>Comprar</h2><b id="bmoney"></b></header>
+  <div id="shop"></div>
+  <footer><span id="bmsg">Clique ou use a tecla indicada.</span><button id="bclose">Voltar ao jogo (B)</button></footer>
+</section>
+
+<main id="menu">
+  <div class="intro">
+    <h1>Salitre</h1>
+    <p>A Maré quer explodir a salina. O Farol precisa impedir. Escolha um lado e vença os rounds.</p>
+    <p id="touch" hidden>Este jogo precisa de teclado e mouse. Abra no computador para jogar.</p>
+  </div>
+  <form id="opts">
+    <fieldset><legend>Equipe</legend><div class="seg" data-k="side"><button type="button" data-v="M">Maré (ataque)</button><button type="button" data-v="F">Farol (defesa)</button></div></fieldset>
+    <fieldset><legend>Bots</legend><div class="seg" data-k="diff"><button type="button" data-v="facil">Fácil</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="dificil">Difícil</button></div></fieldset>
+    <fieldset><legend>Jogadores</legend><div class="seg" data-k="size"><button type="button" data-v="1">1x1</button><button type="button" data-v="3">3x3</button><button type="button" data-v="5">5x5</button></div></fieldset>
+    <fieldset><legend>Vence quem fizer</legend><div class="seg" data-k="win"><button type="button" data-v="4">4 rounds</button><button type="button" data-v="8">8 rounds</button><button type="button" data-v="13">13 rounds</button></div></fieldset>
+    <button id="play" type="submit">Jogar</button>
+  </form>
+</main>
+
+<section id="pause" class="panel" hidden>
+  <h2>Pausado</h2>
+  <div class="row"><button id="resume" class="main">Continuar</button><button id="quit">Sair da partida</button><button id="full">Tela cheia</button></div>
+</section>
+
+<section id="over" class="panel" hidden><h2 id="otitle"></h2><div id="otable"></div><div class="row"><button id="again" class="main">Jogar de novo</button><button id="omenu">Menu</button></div></section>
+
+<section id="settings" hidden>
+  <div>
+    <h3>Ajustes</h3>
+    <label for="sens">Sensibilidade <output id="osens"></output></label><input id="sens" type="range" min="0.2" max="6" step="0.1">
+    <label for="fov">Campo de visão <output id="ofov"></output></label><input id="fov" type="range" min="70" max="110" step="1">
+    <label for="vol">Volume <output id="ovol"></output></label><input id="vol" type="range" min="0" max="100" step="1">
+    <label for="qual">Qualidade</label><select id="qual"><option value="auto">Automática</option><option value="0.6">Baixa</option><option value="0.8">Média</option><option value="1">Alta</option></select>
+  </div>
+  <div>
+    <h3>Controles</h3>
+    <dl id="keys"></dl>
+  </div>
+</section>
+<div id="fatal" hidden></div>
+
+<script src="js/core.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/render.js"></script>
+<script src="js/models.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
